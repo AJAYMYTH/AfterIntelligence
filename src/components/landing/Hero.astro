@@ -1,0 +1,54 @@
+---
+import ParticleCanvas from './ParticleCanvas';
+import MockChat from './MockChat';
+---
+
+<section class="relative min-h-screen flex flex-col items-center justify-center pt-24 pb-16 px-4 overflow-hidden border-b border-border bg-void">
+  {/* Particle background React island */}
+  <div class="absolute inset-0 z-0">
+    <ParticleCanvas client:load />
+  </div>
+
+  {/* Content Layer */}
+  <div class="relative z-10 max-w-5xl mx-auto text-center space-y-12 select-none flex flex-col items-center">
+    
+    {/* Heading and Subheading */}
+    <div class="space-y-6 max-w-4xl">
+      <h1 class="text-4xl sm:text-6xl font-semibold tracking-tighter text-star leading-tight">
+        Your AI keys.<br class="sm:hidden" />
+        <span class="bg-gradient-to-r from-[#007cf0] to-[#00dfd8] text-transparent bg-clip-text">
+          Infinite intelligence.
+        </span>
+      </h1>
+      
+      <p class="text-base sm:text-xl font-inter text-dim max-w-2xl mx-auto leading-relaxed">
+        Connect your OpenAI, Anthropic, Google, or OpenRouter key and start chatting — no subscriptions, no lock-in, and zero server storage.
+      </p>
+    </div>
+
+    {/* CTA Buttons */}
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <a
+        href="/signup"
+        class="px-8 py-3 rounded-full bg-star text-void hover:bg-star/90 transition-all hover:scale-102 flex items-center gap-2 cursor-pointer font-medium shadow-sm"
+      >
+        <span>Start Free</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
+      <a
+        href="#features"
+        class="px-8 py-3 rounded-full border border-border bg-void hover:bg-nebula text-star transition-all hover:scale-102 cursor-pointer font-medium shadow-sm"
+      >
+        See Features
+      </a>
+    </div>
+
+    {/* Mock Chat Demonstration */}
+    <div id="demo" class="w-full pt-8 animate-entry">
+      <MockChat client:load />
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,58 @@
+---
+const steps = [
+  {
+    num: '01',
+    title: 'Sign Up',
+    desc: 'Create your account securely using Clerk authentication. It takes 30 seconds.'
+  },
+  {
+    num: '02',
+    title: 'Add Your Key',
+    desc: 'Paste your API keys for the providers you want to use. They are AES-256-GCM encrypted immediately.'
+  },
+  {
+    num: '03',
+    title: 'Start Chatting',
+    desc: 'Pick your model, type a prompt, and get streaming responses saved directly to Google Drive.'
+  }
+];
+---
+
+<section class="py-24 px-4 bg-nebula border-t border-b border-border relative overflow-hidden select-none">
+  <div class="max-w-6xl mx-auto space-y-16">
+    
+    <div class="text-center space-y-4">
+      <h2 class="text-3xl sm:text-4xl font-semibold text-star tracking-tighter">
+        Launch in 3 steps
+      </h2>
+      <p class="font-inter text-sm sm:text-base text-dim max-w-md mx-auto">
+        No setup scripts, no database provisioning. Get a premium interface running instantly.
+      </p>
+    </div>
+
+    {/* Steps container */}
+    <div class="relative grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+      {/* Horizontal connector line on desktop */}
+      <div class="hidden md:block absolute top-12 left-[15%] right-[15%] h-[1px] bg-gradient-to-r from-pulsar/10 via-aurora/40 to-pulsar/10 z-0"></div>
+
+      {steps.map((s, index) => (
+        <div class="relative z-10 flex flex-col items-center text-center space-y-6 group">
+          {/* Glowing Circle */}
+          <div class="w-20 h-20 rounded-full bg-void border border-border flex items-center justify-center text-star font-mono text-xl font-bold tracking-tight shadow-sm group-hover:border-pulsar group-hover:text-pulsar transition-all duration-300">
+            {s.num}
+          </div>
+          
+          <div class="space-y-2 max-w-xs">
+            <h3 class="font-inter text-lg font-semibold text-star tracking-tight">
+              {s.title}
+            </h3>
+            <p class="font-inter text-sm text-dim leading-relaxed">
+              {s.desc}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

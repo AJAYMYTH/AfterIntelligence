@@ -1,0 +1,67 @@
+---
+const features = [
+  {
+    title: 'Bring Your Own Keys',
+    description: 'Paste any API key. We encrypt it with AES-256-GCM. You pay only for what you actually use.',
+    icon: '🔑'
+  },
+  {
+    title: 'Chat with Any Model',
+    description: 'GPT-4o, Claude, Gemini, Llama, and Command R+ — switch models mid-chat in one click.',
+    icon: '💬'
+  },
+  {
+    title: 'Chats on YOUR Drive',
+    description: 'Conversations are saved to your personal Google Drive in JSON files. We never store them.',
+    icon: '📂'
+  },
+  {
+    title: 'Real-Time Monitoring',
+    description: 'Track exact tokens, costs, and usage parameters across all your providers instantly.',
+    icon: '📊'
+  },
+  {
+    title: 'Free Tier Friendly',
+    description: 'Leverage generous free credits or limits from Gemini Flash and OpenRouter at zero platform charge.',
+    icon: '🆓'
+  },
+  {
+    title: 'Zero-Knowledge Design',
+    description: 'Your API keys are stored encrypted. Chats live strictly on Google Drive. Total client-side privacy.',
+    icon: '🔒'
+  }
+];
+---
+
+<section id="features" class="py-24 px-4 bg-void">
+  <div class="max-w-6xl mx-auto space-y-16 select-none">
+    
+    {/* Heading */}
+    <div class="text-center space-y-4">
+      <h2 class="text-3xl sm:text-4xl font-semibold tracking-tighter text-star">
+        Everything you need.<br class="sm:hidden" /> Nothing you don't.
+      </h2>
+      <p class="font-inter text-sm sm:text-base text-dim max-w-xl mx-auto">
+        A premium client-side workspace designed for developers who demand complete control over their LLM workflows.
+      </p>
+    </div>
+
+    {/* Grid */}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {features.map((f) => (
+        <div class="hover-glow p-8 rounded-2xl border border-border bg-nebula space-y-4 shadow-sm hover:border-star/20 transition-all duration-300">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-pulsar/10 text-2xl">
+            {f.icon}
+          </div>
+          <h3 class="font-inter text-md font-semibold text-star tracking-tight">
+            {f.title}
+          </h3>
+          <p class="font-inter text-sm text-dim leading-relaxed">
+            {f.description}
+          </p>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

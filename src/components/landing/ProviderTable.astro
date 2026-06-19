@@ -1,0 +1,98 @@
+---
+const rows = [
+  {
+    provider: 'Google AI Studio',
+    model: 'Gemini 1.5 Flash',
+    limit: '15 RPM · 1M tokens/day',
+    link: 'https://aistudio.google.com/',
+    linkText: 'Get API Key'
+  },
+  {
+    provider: 'Google AI Studio',
+    model: 'Gemini 1.5 Pro',
+    limit: '2 RPM · Free tier',
+    link: 'https://aistudio.google.com/',
+    linkText: 'Get API Key'
+  },
+  {
+    provider: 'OpenRouter',
+    model: 'OpenRouter Auto',
+    limit: '$5 free trial credits',
+    link: 'https://openrouter.ai/keys',
+    linkText: 'Get API Key'
+  },
+  {
+    provider: 'OpenAI Platform',
+    model: 'GPT-4o Mini',
+    limit: 'Free tier trial credits',
+    link: 'https://platform.openai.com/api-keys',
+    linkText: 'Get API Key'
+  },
+  {
+    provider: 'NVIDIA Build',
+    model: 'Llama 3.1 Nemotron',
+    limit: '1000 free credits',
+    link: 'https://build.nvidia.com/',
+    linkText: 'Get API Key'
+  },
+  {
+    provider: 'Mistral Console',
+    model: 'Mistral Large',
+    limit: 'Usage limits apply',
+    link: 'https://console.mistral.ai/',
+    linkText: 'Get API Key'
+  }
+];
+---
+
+<section class="py-24 px-4 bg-void select-none">
+  <div class="max-w-5xl mx-auto space-y-12">
+    
+    <div class="text-center space-y-4">
+      <h2 class="text-3xl sm:text-4xl font-semibold text-star tracking-tighter">
+        Free models you can use today
+      </h2>
+      <p class="font-inter text-sm sm:text-base text-dim max-w-lg mx-auto">
+        Start chatting immediately without entering a credit card. These models provide high quality at zero cost.
+      </p>
+    </div>
+
+    {/* Table Container */}
+    <div class="overflow-x-auto rounded-2xl border border-border bg-nebula shadow-sm">
+      <table class="w-full text-left border-collapse font-inter text-sm">
+        <thead>
+          <tr class="border-b border-border bg-void">
+            <th class="p-5 font-mono text-xs tracking-wider text-dim">PROVIDER</th>
+            <th class="p-5 font-mono text-xs tracking-wider text-dim">MODEL</th>
+            <th class="p-5 font-mono text-xs tracking-wider text-dim">FREE LIMIT</th>
+            <th class="p-5 font-mono text-xs tracking-wider text-dim text-right">GET KEY</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border/60">
+          {rows.map((row) => (
+            <tr class="hover:bg-void/60 transition-colors">
+              <td class="p-5 font-semibold text-star">{row.provider}</td>
+              <td class="p-5 text-star font-mono text-xs">{row.model}</td>
+              <td class="p-5 text-dim">{row.limit}</td>
+              <td class="p-5 text-right">
+                <a
+                  href={row.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs text-pulsar hover:underline font-medium transition-colors"
+                >
+                  <span>{row.linkText}</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
+                    <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" />
+                  </svg>
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>

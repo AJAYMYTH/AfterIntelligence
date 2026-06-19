@@ -1,0 +1,40 @@
+---
+interface Props extends astroHTML.JSX.ButtonHTMLAttributes {
+  variant?: 'primary' | 'secondary' | 'danger' | 'ghost' | 'cosmos';
+  size?: 'sm' | 'md' | 'lg';
+  fullWidth?: boolean;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  fullWidth = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const baseStyles = 'inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none cursor-pointer';
+
+const variants = {
+  primary: 'bg-star text-void hover:bg-star/90 border border-transparent shadow-sm focus-visible:outline-star',
+  cosmos: 'bg-cosmos text-white hover:opacity-95 shadow-sm focus-visible:outline-pulsar',
+  secondary: 'border border-border bg-void hover:bg-nebula text-star transition-all shadow-sm focus-visible:outline-pulsar',
+  danger: 'border border-transparent bg-supernova text-white hover:opacity-90 transition-all focus-visible:outline-supernova',
+  ghost: 'text-dim hover:text-star hover:bg-nebula transition-colors focus-visible:outline-star'
+};
+
+const sizes = {
+  sm: 'px-3 py-1.5 text-xs',
+  md: 'px-5 py-2.5 text-sm',
+  lg: 'px-7 py-3.5 text-base'
+};
+
+const widthStyle = fullWidth ? 'w-full' : '';
+---
+
+<button
+  class:list={[baseStyles, variants[variant], sizes[size], widthStyle, className]}
+  {...rest}
+>
+  <slot />
+</button>

@@ -1,11 +1,107 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+import Hero from '../components/landing/Hero.astro';
+import ProviderLogos from '../components/landing/ProviderLogos.astro';
+import FeatureGrid from '../components/landing/FeatureGrid.astro';
+import HowItWorks from '../components/landing/HowItWorks.astro';
+import ProviderTable from '../components/landing/ProviderTable.astro';
+import CTABand from '../components/landing/CTABand.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const auth = Astro.locals.auth();
+const userId = auth.userId;
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- SEO Meta Tags -->
+    <title>AfterIntelligence — Your AI Keys. Infinite Intelligence.</title>
+    <meta name="description" content="AfterIntelligence is a space-themed, zero-knowledge AI chat platform. Connect your own API keys (OpenAI, Anthropic, Gemini, OpenRouter) and save chats directly to your Google Drive." />
+    <meta name="robots" content="index, follow" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  
+  <body class="bg-void text-star overflow-y-auto font-inter">
+    <!-- Sticky Top Navbar -->
+    <header class="sticky top-0 z-40 w-full border-b border-border bg-void/80 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2">
+          <!-- Small SVG Planet Logo -->
+          <svg class="h-6 w-6 text-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="6" />
+            <ellipse cx="12" cy="12" rx="10" ry="3" transform="rotate(-30 12 12)" />
+          </svg>
+          <span class="font-mono font-extrabold tracking-wider text-md text-star">
+            AFTERINTELLIGENCE
+          </span>
+        </a>
+        
+        <nav class="flex items-center gap-6">
+          {userId ? (
+            <a
+              href="/dashboard/chat"
+              class="px-4 py-2 rounded-lg bg-star text-void text-xs font-mono font-bold tracking-wider transition-all cursor-pointer hover:bg-star/90 shadow-sm"
+            >
+              DASHBOARD
+            </a>
+          ) : (
+            <>
+              <a href="/login" class="text-xs font-mono font-bold tracking-wider text-dim hover:text-star transition-colors cursor-pointer">
+                LOGIN
+              </a>
+              <a
+                href="/signup"
+                class="px-4 py-2 rounded-lg bg-star text-void text-xs font-mono font-bold tracking-wider transition-all cursor-pointer hover:bg-star/90 shadow-sm"
+              >
+                SIGN UP
+              </a>
+            </>
+          )}
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main>
+      <Hero />
+      <ProviderLogos />
+      <FeatureGrid />
+      <HowItWorks />
+      <ProviderTable />
+      <CTABand />
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-border bg-void py-12 px-6">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2">
+          <svg class="h-5 w-5 text-dim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="6" />
+            <ellipse cx="12" cy="12" rx="10" ry="3" transform="rotate(-30 12 12)" />
+          </svg>
+          <span class="font-mono font-semibold text-sm text-dim">
+            AFTERINTELLIGENCE
+          </span>
+        </div>
+
+        <div class="text-center md:text-left text-xs text-dim font-inter">
+          &copy; {new Date().getFullYear()} AfterIntelligence. All rights reserved. 
+          <span class="mx-2">·</span> 
+          Made by <span class="text-star font-medium">Javali Ajayakumar</span>.
+        </div>
+
+        <div class="flex items-center gap-6 text-xs text-dim font-mono">
+          <a href="https://github.com/AJAYMYTH" target="_blank" rel="noopener noreferrer" class="hover:text-pulsar hover:underline transition-colors cursor-pointer">
+            GITHUB
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

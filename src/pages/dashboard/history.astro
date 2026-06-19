@@ -1,0 +1,61 @@
+---
+import '../../styles/global.css';
+import { UserButton } from '@clerk/astro/components';
+import HistoryView from '../../components/dashboard/HistoryView';
+
+const auth = Astro.locals.auth();
+const userId = auth.userId;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat History — AfterIntelligence</title>
+  </head>
+  <body class="bg-void text-star min-h-screen font-inter overflow-y-auto">
+    <!-- Dashboard Top Bar -->
+    <header class="sticky top-0 z-40 w-full border-b border-border bg-void/80 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+          <a href="/" class="flex items-center gap-2">
+            <svg class="h-5 w-5 text-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="6" />
+              <ellipse cx="12" cy="12" rx="10" ry="3" transform="rotate(-30 12 12)" />
+            </svg>
+            <span class="font-orbitron font-extrabold tracking-widest text-xs text-star">
+              AFTERINTELLIGENCE
+            </span>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-6 text-xs font-orbitron font-bold tracking-wider">
+            <a href="/dashboard/chat" class="text-dim hover:text-star transition-colors">CHAT</a>
+            <a href="/dashboard/history" class="text-star border-b border-star pb-0.5 transition-colors">HISTORY</a>
+            <a href="/dashboard/keys" class="text-dim hover:text-star transition-colors">KEYS</a>
+            <a href="/dashboard/usage" class="text-dim hover:text-star transition-colors">USAGE</a>
+            <a href="/dashboard/settings" class="text-dim hover:text-star transition-colors">SETTINGS</a>
+          </nav>
+        </div>
+
+        <div>
+          <UserButton afterSignOutUrl="/" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Nav Bar (bottom stick or simple row) -->
+    <div class="md:hidden flex items-center justify-around py-3 bg-nebula border-b border-border text-[10px] font-orbitron font-bold tracking-wider">
+      <a href="/dashboard/chat" class="text-dim hover:text-star">CHAT</a>
+      <a href="/dashboard/history" class="text-star">HISTORY</a>
+      <a href="/dashboard/keys" class="text-dim hover:text-star">KEYS</a>
+      <a href="/dashboard/usage" class="text-dim hover:text-star">USAGE</a>
+      <a href="/dashboard/settings" class="text-dim hover:text-star">SETTINGS</a>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-6 py-10">
+      <HistoryView client:load />
+    </main>
+  </body>
+</html>

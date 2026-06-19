@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import ParticleCanvas from '../components/landing/ParticleCanvas';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404: Lost in Space — AfterIntelligence</title>
+  </head>
+  <body class="bg-void text-star min-h-screen relative flex items-center justify-center overflow-hidden font-inter select-none">
+    {/* Background */}
+    <div class="absolute inset-0 z-0">
+      <ParticleCanvas client:load />
+    </div>
+
+    {/* Message Card */}
+    <div class="relative z-10 text-center max-w-md p-8 rounded-2xl border border-border bg-nebula shadow-lg animate-entry space-y-6">
+      
+      <div class="space-y-2">
+        <span class="text-6xl">🛸</span>
+        <h1 class="font-inter text-3xl font-semibold tracking-tighter text-star mt-4">
+          Lost in space.
+        </h1>
+        <p class="text-xs text-dim font-mono">
+          ERROR CODE: 404_PAGE_NOT_FOUND
+        </p>
+      </div>
+
+      <p class="text-sm text-star leading-relaxed max-w-xs mx-auto">
+        The coordinates you entered do not match any known sectors. Return to the relative safety of the mothership.
+      </p>
+
+      <a
+        href="/dashboard/chat"
+        class="inline-block px-6 py-2.5 rounded-lg bg-star text-void font-mono font-bold text-xs tracking-wider transition-all hover:bg-star/90 cursor-pointer shadow-sm"
+      >
+        BACK TO DASHBOARD
+      </a>
+
+    </div>
+  </body>
+</html>

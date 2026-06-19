@@ -1,0 +1,24 @@
+---
+import '../../styles/global.css';
+import ChatSidebar from '../../components/chat/ChatSidebar';
+import ChatWindow from '../../components/chat/ChatWindow';
+
+const auth = Astro.locals.auth();
+const userId = auth.userId;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Chat — AfterIntelligence</title>
+  </head>
+  <body class="bg-void text-star min-h-screen h-screen overflow-hidden flex flex-row font-inter">
+    <!-- Sidebar React island -->
+    <ChatSidebar client:load />
+
+    <!-- Chat Area React island -->
+    <ChatWindow client:load />
+  </body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "users": [
+    {
+      "id": "user_3EfaPYD3vYUwnC7rs8l2mzVi0xP",
+      "email": "javaliajayakumar8574@gmail.com",
+      "display_name": "JAVALI AJAYAKUMAR",
+      "drive_connected": false,
+      "monthly_cap_usd": 10,
+      "created_at": "2026-06-04T11:41:28.004Z"
+    },
+    {
+      "id": "user_3EfaPYD3vYUwnC7rs8l2mzVi0xP",
+      "email": "javaliajayakumar8574@gmail.com",
+      "display_name": "JAVALI AJAYAKUMAR",
+      "drive_connected": false,
+      "monthly_cap_usd": 10,
+      "created_at": "2026-06-04T11:52:58.508Z"
+    },
+    {
+      "id": "user_3EfaPYD3vYUwnC7rs8l2mzVi0xP",
+      "email": "javaliajayakumar8574@gmail.com",
+      "display_name": "JAVALI AJAYAKUMAR",
+      "drive_connected": false,
+      "monthly_cap_usd": 10,
+      "created_at": "2026-06-04T11:52:59.172Z"
+    }
+  ],
+  "user_settings": [
+    {
+      "user_id": "user_3EfaPYD3vYUwnC7rs8l2mzVi0xP",
+      "theme": "space",
+      "font_size": "medium",
+      "monthly_cap_usd": 10,
+      "billing_alert_pct": 80,
+      "created_at": "2026-06-04T11:41:28.008Z"
+    },
+    {
+      "user_id": "user_3EfaPYD3vYUwnC7rs8l2mzVi0xP",
+      "theme": "space",
+      "font_size": "medium",
+      "monthly_cap_usd": 10,
+      "billing_alert_pct": 80,
+      "created_at": "2026-06-04T11:52:58.583Z"
+    },
+    {
+      "user_id": "user_3EfaPYD3vYUwnC7rs8l2mzVi0xP",
+      "theme": "space",
+      "font_size": "medium",
+      "monthly_cap_usd": 10,
+      "billing_alert_pct": 80,
+      "created_at": "2026-06-04T11:52:59.246Z"
+    }
+  ],
+  "api_keys": [
+    {
+      "user_id": "user_3EfaPYD3vYUwnC7rs8l2mzVi0xP",
+      "provider": "google",
+      "key_encrypted": "Ti0VpISd9ul87rUVw8LEZ+3NCCepf9byHfW5V9UWDPMQHEk+vbDcdnKm60T3wXKpITKZZsmWJCCMxVcFcKrHKO9+VxMCNFkAbeMjf2M4Xxzl",
+      "key_hint": "sk-••••rx6GsA",
+      "is_active": true,
+      "id": "o7n9myohi",
+      "created_at": "2026-06-04T11:45:44.515Z"
+    }
+  ],
+  "usage_logs": []
+}

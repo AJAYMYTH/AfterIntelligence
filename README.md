@@ -1,46 +1,46 @@
-# Astro Starter Kit: Basics
+# AfterIntelligence 🛸
 
-```sh
-npm create astro@latest -- --template basics
+AfterIntelligence is a space-themed, premium AI chat platform where users bring their own API keys (OpenAI, Anthropic, Google, OpenRouter, NVIDIA NIM, Mistral, Cohere) and use them through a polished, responsive web application. 
+
+Chats are stored **ONLY on the user's personal Google Drive** (via secure OAuth 2.0 `drive.file` scope). The platform never stores user chat history on its own servers, satisfying zero-knowledge privacy requirements.
+
+## 🌌 Tech Stack
+- **Framework:** Astro.js 4.x (SSR with Node.js Adapter) + React islands (`client:load`)
+- **CSS:** Tailwind CSS v4 with custom CSS variables
+- **Auth:** Clerk (`@clerk/astro`) for session guard and middleware protection
+- **Database:** Supabase (PostgreSQL) — stores user profile metadata, encrypted API keys, and aggregated usage logs
+- **Animations:** Framer Motion (React islands) + CSS Keyframes
+- **Charts:** Chart.js + `react-chartjs-2`
+- **Markdown:** `react-markdown` + `react-syntax-highlighter` (oneDark theme for code snippets)
+
+---
+
+## 🚀 Getting Started
+
+### 1. Install Dependencies
+```bash
+npm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+### 2. Configure Environment Variables
+Copy `.env.example` to `.env` and fill in the required keys:
+```bash
+cp .env.example .env
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+### 3. Initialize Database Schema
+Run the SQL script located in [schema.sql](file:///C:/Users/javal/Videos/AfterIntelligence/supabase/schema.sql) directly in your Supabase project's SQL editor to initialize tables and enable Row-Level Security (RLS) policies.
 
-## 🧞 Commands
+### 4. Run Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:4321](http://localhost:4321) in your browser.
 
-All commands are run from the root of the project, from a terminal:
+---
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## 🔑 Key Features
+- **Bring Your Own Keys:** Connect keys, tested locally, encrypted with AES-256-GCM before saving to Supabase.
+- **Google Drive Storage:** All conversations are saved as JSON files in a dedicated `AfterIntelligence/chats/` directory in your Drive.
+- **Monthly Spending Caps:** Restrict chat requests dynamically if token costs exceed settings thresholds.
+- **Interactive Space Backdrop:** programmatic animated canvas with mouse gravity attraction and drifting nebulae.

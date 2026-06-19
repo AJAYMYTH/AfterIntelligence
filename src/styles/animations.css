@@ -1,0 +1,102 @@
+/* Animation Keyframes */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(0, 212, 255, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(0, 212, 255, 0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Animation Classes */
+
+.animate-entry {
+  animation: fadeInUp 400ms ease-out forwards;
+}
+
+.cursor-blink {
+  display: inline-block;
+  width: 0.6em;
+  animation: blink 1s step-end infinite;
+}
+
+.loading-pulse {
+  animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, var(--color-nebula) 25%, #1a2230 50%, var(--color-nebula) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* Card hover utility */
+.hover-glow {
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1), border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-glow:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.3);
+  border-color: var(--color-pulsar);
+}
+
+/* Media query to respect user motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-entry {
+    animation: none !important;
+  }
+  
+  .cursor-blink {
+    animation: none !important;
+  }
+  
+  .loading-pulse {
+    animation: none !important;
+  }
+  
+  .skeleton-shimmer {
+    animation: none !important;
+    background: var(--color-nebula) !important;
+  }
+  
+  .hover-glow:hover {
+    transform: none !important;
+  }
+}

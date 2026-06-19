@@ -1,0 +1,63 @@
+---
+const providers = [
+  { name: 'OpenAI', icon: '🤖', color: 'hover:border-[#10a37f]/50 hover:shadow-[0_0_16px_rgba(16,163,127,0.2)]' },
+  { name: 'Anthropic', icon: '🧬', color: 'hover:border-[#d97706]/50 hover:shadow-[0_0_16px_rgba(217,119,6,0.2)]' },
+  { name: 'Google Gemini', icon: '✨', color: 'hover:border-[#1a73e8]/50 hover:shadow-[0_0_16px_rgba(26,115,232,0.2)]' },
+  { name: 'OpenRouter', icon: '🌐', color: 'hover:border-[#7c3aed]/50 hover:shadow-[0_0_16px_rgba(124,58,237,0.2)]' },
+  { name: 'NVIDIA NIM', icon: '⚡', color: 'hover:border-[#76b900]/50 hover:shadow-[0_0_16px_rgba(118,185,0,0.2)]' },
+  { name: 'Mistral AI', icon: '🍊', color: 'hover:border-[#ea580c]/50 hover:shadow-[0_0_16px_rgba(234,88,12,0.2)]' },
+  { name: 'Cohere', icon: '🔮', color: 'hover:border-[#059669]/50 hover:shadow-[0_0_16px_rgba(5,150,105,0.2)]' },
+];
+---
+
+<section class="py-16 px-4 border-b border-border bg-nebula select-none">
+  <div class="max-w-5xl mx-auto space-y-10">
+    <h2 class="text-center font-mono text-xs font-semibold tracking-wider text-dim uppercase">
+      COMPATIBLE WITH EVERY MAJOR PROVIDER
+    </h2>
+
+    {/* Scroll Row */}
+    <div class="relative w-full overflow-hidden">
+      {/* Fade Gradients left & right */}
+      <div class="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-nebula to-transparent z-10 pointer-events-none"></div>
+      <div class="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-nebula to-transparent z-10 pointer-events-none"></div>
+
+      <div class="flex items-center gap-4 py-4 overflow-x-auto no-scrollbar scroll-smooth snap-x">
+        {providers.map((p, index) => (
+          <div
+            class={`flex-shrink-0 snap-center flex items-center gap-3 px-6 py-3 rounded-xl border border-border bg-void text-star transition-all duration-300 hover:scale-105 shadow-sm ${p.color} scroll-reveal`}
+            style={`animation-delay: ${index * 100}ms;`}
+          >
+            <span class="text-xl">{p.icon}</span>
+            <span class="font-inter font-semibold tracking-wide text-sm">{p.name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Custom scrollbar hiding helper */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Fade-in scroll styling */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(15px);
+    animation: reveal 0.5s ease-out forwards;
+  }
+
+  @keyframes reveal {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

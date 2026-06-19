@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import { SignIn } from '@clerk/astro/components';
+import ParticleCanvas from '../components/landing/ParticleCanvas';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — AfterIntelligence</title>
+  </head>
+  <body class="bg-void text-star min-h-screen relative flex items-center justify-center overflow-hidden">
+    {/* Particle Canvas Backdrop */}
+    <div class="absolute inset-0 z-0">
+      <ParticleCanvas client:load />
+    </div>
+
+    {/* Center Panel Container */}
+    <div class="relative z-10 w-full max-w-[420px] px-4 flex flex-col items-center select-none">
+      <h1 class="font-orbitron text-lg sm:text-2xl font-bold text-star mb-6 tracking-wider text-center">
+        Welcome back, explorer.
+      </h1>
+
+      {/* Login Card */}
+      <div class="login-card w-full rounded-lg border border-border bg-void p-6 shadow-sm">
+        <SignIn
+          signUpUrl="/signup"
+          afterSignInUrl="/dashboard/chat"
+          appearance={{
+            variables: {
+              colorBackground: '#ffffff',
+              colorPrimary: '#171717',
+              colorText: '#171717',
+              colorInputBackground: '#ffffff',
+              colorInputText: '#171717',
+              colorBorder: '#ebebeb',
+              fontFamily: 'Inter',
+            },
+            elements: {
+              card: 'shadow-none border-0 bg-transparent p-0',
+              formButtonPrimary: 'bg-[#171717] text-[#ffffff] font-semibold hover:opacity-90 transition-opacity border-0 py-2.5 rounded-md',
+              headerTitle: 'hidden',
+              headerSubtitle: 'hidden',
+              footerActionText: 'text-[#888888]',
+              footerActionLink: 'text-[#0070f3] hover:text-[#0761d1] transition-colors font-semibold',
+              dividerText: 'text-[#888888]',
+              dividerLine: 'bg-[#ebebeb]',
+              formFieldLabel: 'text-[#888888] font-medium text-xs uppercase tracking-wider',
+              formFieldInput: 'border border-[#ebebeb] focus:border-[#171717] rounded-md text-sm transition-colors text-star',
+              identityPreviewText: 'text-[#171717]',
+              identityPreviewEditButtonIcon: 'text-[#171717]',
+            }
+          }}
+        />
+      </div>
+    </div>
+
+    <style>
+      .login-card {
+        opacity: 0;
+        transform: translateY(40px);
+        animation: loginReveal 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      @keyframes loginReveal {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .login-card {
+          animation: none;
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </body>
+</html>

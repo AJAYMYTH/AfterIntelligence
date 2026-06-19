@@ -1,0 +1,68 @@
+---
+import { supabase } from '../db/supabase';
+
+let data: any[] = [];
+let errorMsg = '';
+
+try {
+  const result = await supabase.from("todos").select('*');
+  if (result.error) {
+    errorMsg = result.error.message;
+  } else {
+    data = result.data || [];
+  }
+} catch (err: any) {
+  errorMsg = err.message;
+}
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Supabase Test — AfterIntelligence</title>
+  </head>
+  <body class="bg-[#ffffff] text-[#171717] min-h-screen flex items-center justify-center font-sans p-6">
+    <div class="w-full max-w-md p-8 rounded-xl border border-[#ebebeb] bg-[#fafafa] shadow-sm space-y-6">
+      <div>
+        <h1 class="text-xl font-bold tracking-tight">Supabase Connection Test</h1>
+        <p class="text-xs text-[#888888] mt-1">
+          Connected to: <span class="font-mono text-[10px] bg-[#ebebeb] px-1 py-0.5 rounded">{supabase.supabaseUrl}</span>
+        </p>
+      </div>
+
+      {errorMsg ? (
+        <div class="p-4 bg-red-500/10 border border-red-500/20 text-red-600 rounded-lg text-sm">
+          <p class="font-semibold">Query Error:</p>
+          <p class="text-xs font-mono mt-1 leading-relaxed">{errorMsg}</p>
+          <p class="text-xs mt-3 text-red-700/85">
+            Note: If the "todos" table does not exist in your Supabase database yet, you can create it with a "name" text column.
+          </p>
+        </div>
+      ) : (
+        <div class="space-y-3">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-[#888888] font-mono">Todos List</h2>
+          {data.length === 0 ? (
+            <p class="text-sm text-[#888888] italic text-center py-4 bg-white border border-[#ebebeb] rounded-lg">No items found in "todos" table.</p>
+          ) : (
+            <ul class="divide-y divide-[#ebebeb] border border-[#ebebeb] rounded-lg overflow-hidden bg-white">
+              {data.map((entry: any) => (
+                <li class="px-4 py-3 text-sm text-[#171717]">{entry.name}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      <div class="pt-4 border-t border-[#ebebeb] flex justify-between items-center text-xs">
+        <a href="/" class="text-[#0070f3] hover:underline font-semibold">
+          &larr; Back to Landing Page
+        </a>
+        <a href="/dashboard/chat" class="text-[#171717] hover:underline font-semibold">
+          Go to Dashboard &rarr;
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

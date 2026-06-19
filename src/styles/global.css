@@ -1,0 +1,100 @@
+@import "./animations.css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-void: #ffffff; /* Stark canvas background */
+  --color-nebula: #fafafa; /* Soft canvas-soft background */
+  --color-star: #171717; /* Near-black ink text */
+  --color-pulsar: #0070f3; /* Vercel brand blue link */
+  --color-aurora: #7928ca; /* Vercel brand violet */
+  --color-corona: #f5a623; /* Vercel brand amber/warning */
+  --color-supernova: #ee0000; /* Vercel brand red/error */
+  --color-dim: #888888; /* Muted text */
+  --color-border: #ebebeb; /* Hairline border */
+  --gradient-cosmos: linear-gradient(135deg, #007cf0 0%, #00dfd8 100%);
+  --gradient-develop: linear-gradient(135deg, #007cf0 0%, #00dfd8 100%);
+  --gradient-preview: linear-gradient(135deg, #7928ca 0%, #ff0080 100%);
+  --gradient-ship: linear-gradient(135deg, #ff4d4d 0%, #f9cb28 100%);
+}
+
+@theme {
+  --color-void: var(--color-void);
+  --color-nebula: var(--color-nebula);
+  --color-star: var(--color-star);
+  --color-pulsar: var(--color-pulsar);
+  --color-aurora: var(--color-aurora);
+  --color-corona: var(--color-corona);
+  --color-supernova: var(--color-supernova);
+  --color-dim: var(--color-dim);
+  --color-border: var(--color-border);
+  --gradient-cosmos: var(--gradient-cosmos);
+  
+  --font-display: "Inter", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Base resets & styles */
+html, body {
+  background-color: var(--color-void);
+  color: var(--color-star);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "ss01", "ss02";
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+/* Outline focus styling */
+*:focus-visible {
+  outline: 2px solid var(--color-pulsar) !important;
+  outline-offset: 2px !important;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-dim);
+}
+
+/* Custom classes for gradients and fonts */
+.text-cosmos {
+  background: var(--gradient-cosmos);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-cosmos {
+  background: var(--gradient-cosmos);
+}
+
+.font-orbitron {
+  font-family: "Inter", sans-serif;
+  font-feature-settings: "ss01", "ss02";
+}
+
+.font-inter {
+  font-family: "Inter", sans-serif;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
